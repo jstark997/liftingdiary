@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Important: Documentation First
+
+**ALWAYS refer to the relevant documentation files in the `/docs` directory before generating any code.** The docs directory contains project-specific guidelines, patterns, and conventions that must be followed. Check for relevant docs files first to ensure generated code aligns with established project standards.
+
 ## Commands
 
 - `npm run dev` - Start development server at localhost:3000
