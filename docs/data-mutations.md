@@ -300,6 +300,55 @@ export async function deleteWorkoutMutation(workoutId: number) {
 }
 ```
 
+### 8. No Redirects in Server Actions
+
+**Do NOT use `redirect()` inside server actions.** Redirects should be performed client-side after the server action resolves.
+
+Server actions should return a result object, and the calling component should handle navigation.
+
+```tsx
+// WRONG - Redirect in server action
+"use server";
+
+import { redirect } from "next/navigation";
+
+export async function createWorkout(params: CreateWorkoutParams) {
+  await createWorkoutMutation(...);
+  redirect("/dashboard"); // DO NOT DO THIS
+}
+
+// CORRECT - Return result, redirect client-side
+"use server";
+
+export async function createWorkout(params: CreateWorkoutParams) {
+  const workout = await createWorkoutMutation(...);
+  return { success: true, workoutId: workout.id };
+}
+```
+
+```tsx
+// Client component handles redirect
+"use client";
+
+import { useRouter } from "next/navigation";
+import { createWorkout } from "./actions";
+
+function WorkoutForm() {
+  const router = useRouter();
+
+  async function handleSubmit(formData: FormData) {
+    const params = { ... };
+    const result = await createWorkout(params);
+
+    if (result.success) {
+      router.push("/dashboard"); // Redirect client-side
+    }
+  }
+
+  return <form action={handleSubmit}>...</form>;
+}
+```
+
 ## Summary
 
 | Rule | Requirement |
@@ -311,3 +360,4 @@ export async function deleteWorkoutMutation(workoutId: number) {
 | Parameters | Explicitly typed ONLY (no FormData) |
 | Validation | Zod validation REQUIRED for all actions |
 | Data Access | Current user's data ONLY (always filter by userId) |
+| Navigation | Client-side redirects ONLY (no redirect in server actions) |

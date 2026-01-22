@@ -1,6 +1,20 @@
 import { db } from "@/db";
-import { workouts } from "@/db/schema";
+import { workouts, type NewWorkout } from "@/db/schema";
 import { eq, and, gte, lt } from "drizzle-orm";
+
+export async function createWorkoutMutation(
+  userId: string,
+  data: { name?: string; startedAt: Date }
+) {
+  const workoutData: NewWorkout = {
+    userId,
+    name: data.name ?? null,
+    startedAt: data.startedAt,
+  };
+
+  const [workout] = await db.insert(workouts).values(workoutData).returning();
+  return workout;
+}
 
 export type WorkoutWithExercises = {
   id: number;
