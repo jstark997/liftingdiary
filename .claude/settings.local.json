@@ -9,7 +9,9 @@
       "Bash(tree:*)",
       "Bash(npx shadcn@latest add:*)",
       "Bash(npm run lint:*)",
-      "Bash(npm run build:*)"
+      "Bash(npm run build:*)",
+      "Bash(git checkout:*)",
+      "Bash(git stash:*)"
     ]
   }
 }
