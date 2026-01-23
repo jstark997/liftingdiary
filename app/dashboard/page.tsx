@@ -38,7 +38,7 @@ export default async function DashboardPage({
         <DatePicker selectedDate={selectedDate} />
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-6">
         {workouts.length === 0 ? (
           <Card>
             <CardContent className="py-8 text-center text-muted-foreground">
@@ -46,37 +46,46 @@ export default async function DashboardPage({
             </CardContent>
           </Card>
         ) : (
-          workouts.flatMap((workout) =>
-            workout.exercises.map((exercise) => (
-              <Card key={`${workout.id}-${exercise.id}`}>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg">{exercise.name}</CardTitle>
-                  <CardDescription>
-                    {exercise.sets.length}{" "}
-                    {exercise.sets.length === 1 ? "set" : "sets"}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-1">
-                    {exercise.sets.map((set) => (
-                      <div
-                        key={set.setNumber}
-                        className="flex items-center justify-between text-sm py-1 border-b last:border-b-0"
-                      >
-                        <span className="text-muted-foreground">
-                          Set {set.setNumber}
-                        </span>
-                        <span>
-                          {set.weight ? `${set.weight} lbs` : "—"} ×{" "}
-                          {set.reps ?? "—"} reps
-                        </span>
-                      </div>
-                    ))}
+          workouts.map((workout) => (
+            <Card key={workout.id}>
+              <CardHeader>
+                <CardTitle>{workout.name}</CardTitle>
+                <CardDescription>
+                  {workout.exercises.length}{" "}
+                  {workout.exercises.length === 1 ? "exercise" : "exercises"}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {workout.exercises.map((exercise) => (
+                  <div key={exercise.id} className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="font-medium">{exercise.name}</h3>
+                      <span className="text-sm text-muted-foreground">
+                        {exercise.sets.length}{" "}
+                        {exercise.sets.length === 1 ? "set" : "sets"}
+                      </span>
+                    </div>
+                    <div className="space-y-1">
+                      {exercise.sets.map((set) => (
+                        <div
+                          key={set.setNumber}
+                          className="flex items-center justify-between text-sm py-1 border-b last:border-b-0"
+                        >
+                          <span className="text-muted-foreground">
+                            Set {set.setNumber}
+                          </span>
+                          <span>
+                            {set.weight ? `${set.weight} lbs` : "—"} ×{" "}
+                            {set.reps ?? "—"} reps
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
-            ))
-          )
+                ))}
+              </CardContent>
+            </Card>
+          ))
         )}
       </div>
     </div>
