@@ -5,7 +5,7 @@ import { auth } from "@clerk/nextjs/server";
 import { createWorkoutMutation } from "@/data/workouts";
 
 const createWorkoutSchema = z.object({
-  name: z.string().max(255).optional(),
+  name: z.string().min(1).max(255),
   startedAt: z.coerce.date(),
 });
 

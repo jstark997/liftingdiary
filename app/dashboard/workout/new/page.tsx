@@ -41,7 +41,7 @@ export default function NewWorkoutPage() {
         <CardContent>
           <form action={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="name">Workout Name (optional)</Label>
+              <Label htmlFor="name">Workout Name</Label>
               <Input
                 id="name"
                 name="name"
