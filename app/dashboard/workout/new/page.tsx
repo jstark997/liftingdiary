@@ -18,7 +18,7 @@ export default function NewWorkoutPage() {
 
   async function handleSubmit(formData: FormData) {
     const params = {
-      name: (formData.get("name") as string) || undefined,
+      name: formData.get("name") as string,
       startedAt: new Date(formData.get("startedAt") as string),
     };
 
@@ -47,6 +47,7 @@ export default function NewWorkoutPage() {
                 name="name"
                 type="text"
                 placeholder="e.g., Morning Push Day"
+                required
               />
             </div>
 
