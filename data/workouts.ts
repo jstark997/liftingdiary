@@ -1,6 +1,20 @@
 import { db } from "@/db";
-import { workouts } from "@/db/schema";
+import { workouts, type NewWorkout, type Workout } from "@/db/schema";
 import { eq, and, gte, lt } from "drizzle-orm";
+
+export async function createWorkoutMutation(
+  userId: string,
+  data: { name?: string; startedAt: Date }
+) {
+  const workoutData: NewWorkout = {
+    userId,
+    name: data.name ?? null,
+    startedAt: data.startedAt,
+  };
+
+  const [workout] = await db.insert(workouts).values(workoutData).returning();
+  return workout;
+}
 
 export type WorkoutWithExercises = {
   id: number;
@@ -63,4 +77,33 @@ export async function getWorkoutsByDate(
       })),
     })),
   }));
+}
+
+export async function getWorkoutById(
+  userId: string,
+  workoutId: number
+): Promise<Workout | undefined> {
+  const result = await db.query.workouts.findFirst({
+    where: and(eq(workouts.id, workoutId), eq(workouts.userId, userId)),
+  });
+
+  return result;
+}
+
+export async function updateWorkoutMutation(
+  userId: string,
+  workoutId: number,
+  data: { name?: string; startedAt?: Date }
+) {
+  const [workout] = await db
+    .update(workouts)
+    .set({
+      name: data.name,
+      startedAt: data.startedAt,
+      updatedAt: new Date(),
+    })
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
+    .returning();
+
+  return workout;
 }
